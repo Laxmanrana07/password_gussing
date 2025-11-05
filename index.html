@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Levels Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4a90e2, #9013fe);
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+            transition: 0.5s;
+        }
+        .box {
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            box-shadow: 0 0 15px black;
+        }
+        input, button {
+            padding: 10px;
+            margin-top: 10px;
+            width: 80%;
+            border-radius: 6px;
+            border: none;
+            text-align: center;
+        }
+        button { background: gold; font-weight: bold; cursor: pointer; }
+        #hint, #attempts, #status { margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🔐 Password Level Game</h2>
+    <h3 id="levelTitle">Loading Levels...</h3>
+    <input type="password" id="passwordInput" placeholder="Enter Password">
+    <button onclick="check()">Submit</button>
+    <p id="attempts"></p>
+    <p id="hint"></p>
+    <p id="status"></p>
+</div>
+
+<script>
+let levels = [];
+let currentLevel = 0;
+let attemptsLeft = 5;
+
+fetch("https://raw.githubusercontent.com/username/repository/main/levels.json") 
+.then(res => res.json())
+.then(data => {
+    levels = data;
+    loadLevel();
+})
+.catch(() => {
+    document.getElementById("status").innerText = "⚠ Unable to load levels from internet.";
+});
+
+function loadLevel() {
+    attemptsLeft = 5;
+    document.body.style.background = "linear-gradient(135deg, #4a90e2, #9013fe)";
+    document.getElementById("levelTitle").innerText = "Level " + levels[currentLevel].level;
+    document.getElementById("attempts").innerText = "Attempts Left: " + attemptsLeft;
+    document.getElementById("hint").innerText = "";
+    document.getElementById("status").innerText = "";
+    document.getElementById("passwordInput").value = "";
+}
+
+function check() {
+    let input = document.getElementById("passwordInput").value;
+    let level = levels[currentLevel];
+
+    if (input === level.password) {
+        document.getElementById("status").innerHTML = "✅ Correct! Moving to next level...";
+        currentLevel++;
+        if (currentLevel >= levels.length) {
+            document.getElementById("status").innerHTML = "🎉 You Completed All Levels!";
+            return;
+        }
+        setTimeout(loadLevel, 1200);
+    } else {
+        attemptsLeft--;
+        document.getElementById("attempts").innerText = "Attempts Left: " + attemptsLeft;
+        document.getElementById("hint").innerText = "Hint: " + level.hints[(5 - attemptsLeft) - 1];
+
+        if (attemptsLeft <= 0) {
+            document.getElementById("status").innerHTML = "❌ Game Over!";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

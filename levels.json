@@ -1,0 +1,17 @@
+[
+  {
+    "level": 1,
+    "password": "bsacet",
+    "hints": ["College Name", "Starts with B", "6 letters"]
+  },
+  {
+    "level": 2,
+    "password": "computer",
+    "hints": ["Subject Name", "Used daily", "Has 8 letters"]
+  },
+  {
+    "level": 3,
+    "password": "coding",
+    "hints": ["Something you are learning", "Starts with C"]
+  }
+]
